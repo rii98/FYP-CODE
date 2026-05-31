@@ -69,7 +69,7 @@ export default function PackageDetail() {
           return;
         }
 
-        const reviewsRes = await fetch(`http://localhost:5001/api/reviews/package/${id}`);
+        const reviewsRes = await fetch(`https://fyp-code-backend.onrender.com/api/reviews/package/${id}`);
         const reviewsData = await reviewsRes.json();
         if (reviewsData.success) {
           setReviews(reviewsData.data?.reviews || []);

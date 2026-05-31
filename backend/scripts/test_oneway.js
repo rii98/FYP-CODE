@@ -1,7 +1,7 @@
 const fetch = require('node-fetch');
 
 async function testOneWaySearch() {
-    const baseUrl = 'http://localhost:5001/api';
+    const baseUrl = 'https://fyp-code-backend.onrender.com/api';
 
     // Construct date for tomorrow
     const tomorrow = new Date();

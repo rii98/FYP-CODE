@@ -2,7 +2,7 @@ const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient(); // Just to keep process alive if needed, but we will use fetch
 
 async function testSearch() {
-    const baseUrl = 'http://localhost:5001/api';
+    const baseUrl = 'https://fyp-code-backend.onrender.com/api';
 
     // 1. Login to get token (if needed, but search is public usually?)
     // Checking routes/buses.js... it doesn't utilize authenticateToken middleware globally, only inside?

@@ -14,7 +14,7 @@ export default function AdminDashboard() {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem("token");
-        const res = await fetch("http://localhost:5001/api/admin/stats", {
+        const res = await fetch("https://fyp-code-backend.onrender.com/api/admin/stats", {
           headers: { Authorization: `Bearer ${token}` }
         });
         const data = await res.json();

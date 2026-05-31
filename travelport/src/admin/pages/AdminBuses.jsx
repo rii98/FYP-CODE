@@ -46,7 +46,7 @@ export default function AdminBuses() {
 
     const fetchRoutes = async () => {
         try {
-            const res = await fetch('http://localhost:5001/api/routes');
+            const res = await fetch('https://fyp-code-backend.onrender.com/api/routes');
             const data = await res.json();
             if (data.success) {
                 setRoutes(data.data);
@@ -67,7 +67,7 @@ export default function AdminBuses() {
                 ...(busTypeFilter !== 'all' && { busType: busTypeFilter })
             });
 
-            const res = await fetch(`http://localhost:5001/api/buses/list?${params}`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/buses/list?${params}`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const data = await res.json();
@@ -130,8 +130,8 @@ export default function AdminBuses() {
 
         try {
             const url = editingBus
-                ? `http://localhost:5001/api/buses/${editingBus.id}`
-                : 'http://localhost:5001/api/buses';
+                ? `https://fyp-code-backend.onrender.com/api/buses/${editingBus.id}`
+                : 'https://fyp-code-backend.onrender.com/api/buses';
 
             const method = editingBus ? 'PUT' : 'POST';
 
@@ -167,7 +167,7 @@ export default function AdminBuses() {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5001/api/buses/${id}`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/buses/${id}`, {
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${token}` }
             });

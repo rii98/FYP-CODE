@@ -25,7 +25,7 @@ export default function AdminRoutes() {
 
     const fetchRoutes = async () => {
         try {
-            const res = await fetch('http://localhost:5001/api/routes');
+            const res = await fetch('https://fyp-code-backend.onrender.com/api/routes');
             const data = await res.json();
             if (data.success) {
                 setRoutes(data.data);
@@ -67,8 +67,8 @@ export default function AdminRoutes() {
         const token = localStorage.getItem('token');
         try {
             const url = editingRoute
-                ? `http://localhost:5001/api/routes/${editingRoute.id}`
-                : 'http://localhost:5001/api/routes';
+                ? `https://fyp-code-backend.onrender.com/api/routes/${editingRoute.id}`
+                : 'https://fyp-code-backend.onrender.com/api/routes';
 
             const method = editingRoute ? 'PUT' : 'POST';
 
@@ -100,7 +100,7 @@ export default function AdminRoutes() {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5001/api/routes/${id}`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/routes/${id}`, {
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${token}` }
             });

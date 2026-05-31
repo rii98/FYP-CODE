@@ -40,8 +40,8 @@ const Profile = () => {
         try {
             const token = localStorage.getItem('token');
             const endpoint = reviewType === 'bus' 
-                ? 'http://localhost:5001/api/reviews/bus'
-                : 'http://localhost:5001/api/reviews/package';
+                ? 'https://fyp-code-backend.onrender.com/api/reviews/bus'
+                : 'https://fyp-code-backend.onrender.com/api/reviews/package';
 
             const res = await fetch(endpoint, {
                 method: 'POST',
@@ -148,7 +148,7 @@ const Profile = () => {
                 Authorization: `Bearer ${token}`
             };
 
-            const userRes = await fetch('http://localhost:5001/api/auth/me', { headers });
+            const userRes = await fetch('https://fyp-code-backend.onrender.com/api/auth/me', { headers });
             const userData = await userRes.json();
 
             if (userData.success) {
@@ -163,7 +163,7 @@ const Profile = () => {
                 toast.error('Failed to load profile');
             }
 
-            const bookingRes = await fetch('http://localhost:5001/api/bookings/my-bookings', { headers });
+            const bookingRes = await fetch('https://fyp-code-backend.onrender.com/api/bookings/my-bookings', { headers });
             const bookingData = await bookingRes.json();
             if (bookingData.success) {
                 setBookings(bookingData.data || []);
@@ -189,7 +189,7 @@ const Profile = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5001/api/bookings/${bookingId}/cancel`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/bookings/${bookingId}/cancel`, {
                 method: 'PATCH',
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -216,7 +216,7 @@ const Profile = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5001/api/contact/package-booking/${tripId}/cancel`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/contact/package-booking/${tripId}/cancel`, {
                 method: 'PATCH',
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -250,7 +250,7 @@ const Profile = () => {
         }
 
         try {
-            const res = await fetch('http://localhost:5001/api/auth/change-password', {
+            const res = await fetch('https://fyp-code-backend.onrender.com/api/auth/change-password', {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

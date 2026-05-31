@@ -86,7 +86,7 @@ export default function SeatSelection() {
     const fetchReviews = async () => {
       if (!currentBus?.busId) return;
       try {
-        const res = await fetch(`http://localhost:5001/api/reviews/bus/${currentBus.busId}`);
+        const res = await fetch(`https://fyp-code-backend.onrender.com/api/reviews/bus/${currentBus.busId}`);
         const data = await res.json();
         if (data.success) {
           setReviews(data.data.reviews || []);

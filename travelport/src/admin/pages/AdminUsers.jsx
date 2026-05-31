@@ -14,7 +14,7 @@ export default function AdminUsers() {
     const fetchUsers = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5001/api/users', {
+            const res = await fetch('https://fyp-code-backend.onrender.com/api/users', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const data = await res.json();

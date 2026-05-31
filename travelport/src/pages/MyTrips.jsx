@@ -204,7 +204,7 @@ export default function MyTrips() {
     setReviewSubmitLoading(true);
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:5001/api/reviews/package', {
+      const res = await fetch('https://fyp-code-backend.onrender.com/api/reviews/package', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -392,7 +392,7 @@ export default function MyTrips() {
     try {
       setRespondingId(tripId);
       const token = localStorage.getItem('token');
-      const res = await fetch(`http://localhost:5001/api/contact/package-booking/${tripId}/cancel`, {
+      const res = await fetch(`https://fyp-code-backend.onrender.com/api/contact/package-booking/${tripId}/cancel`, {
         method: 'PATCH',
         headers: {
           Authorization: `Bearer ${token}`

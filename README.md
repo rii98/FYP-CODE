@@ -118,7 +118,7 @@ FRONTEND_URL=http://localhost:3000
 ### Frontend
 Create `.env` in `travelport/` directory:
 ```env
-REACT_APP_API_URL=http://localhost:5001/api
+REACT_APP_API_URL=https://fyp-code-backend.onrender.com/api
 ```
 
 ## 🗄️ Database Schema

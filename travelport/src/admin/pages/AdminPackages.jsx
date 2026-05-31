@@ -102,7 +102,7 @@ export default function AdminPackages() {
         try {
             setLoading(true);
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5001/api/packages/admin/all', {
+            const res = await fetch('https://fyp-code-backend.onrender.com/api/packages/admin/all', {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const data = await res.json();
@@ -186,8 +186,8 @@ export default function AdminPackages() {
 
         try {
             const url = editingPackage
-                ? `http://localhost:5001/api/packages/${editingPackage.id}`
-                : 'http://localhost:5001/api/packages';
+                ? `https://fyp-code-backend.onrender.com/api/packages/${editingPackage.id}`
+                : 'https://fyp-code-backend.onrender.com/api/packages';
             const method = editingPackage ? 'PUT' : 'POST';
 
             const res = await fetch(url, {
@@ -216,7 +216,7 @@ export default function AdminPackages() {
         if (!window.confirm("Delete this package permanently?")) return;
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch(`http://localhost:5001/api/packages/${id}`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/packages/${id}`, {
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${token}` }
             });

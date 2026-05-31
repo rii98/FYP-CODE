@@ -73,7 +73,7 @@ export default function AdminBookings() {
     const fetchBookings = async () => {
         try {
             const token = localStorage.getItem("token");
-            const res = await fetch("http://localhost:5001/api/bookings/admin/all", {
+            const res = await fetch("https://fyp-code-backend.onrender.com/api/bookings/admin/all", {
                 headers: { Authorization: `Bearer ${token}` }
             });
             const data = await res.json();
@@ -103,7 +103,7 @@ export default function AdminBookings() {
         if (!window.confirm("Cancel this user's booking? This frees up the seats and starts a refund if they paid.")) return;
         try {
             const token = localStorage.getItem("token");
-            const res = await fetch(`http://localhost:5001/api/bookings/${id}/admin-cancel`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/bookings/${id}/admin-cancel`, {
                 method: "PATCH",
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -123,7 +123,7 @@ export default function AdminBookings() {
         if (!window.confirm("Approve this refund? The customer will be notified.")) return;
         try {
             const token = localStorage.getItem("token");
-            const res = await fetch(`http://localhost:5001/api/bookings/${id}/approve-refund`, {
+            const res = await fetch(`https://fyp-code-backend.onrender.com/api/bookings/${id}/approve-refund`, {
                 method: "PATCH",
                 headers: { Authorization: `Bearer ${token}` }
             });
@@ -143,7 +143,7 @@ export default function AdminBookings() {
         if (stage === "completed" && !window.confirm("Mark this trip complete? Seats will be freed for reuse and all passengers notified.")) return;
         try {
             const token = localStorage.getItem("token");
-            const res = await fetch("http://localhost:5001/api/gps/admin/stage", {
+            const res = await fetch("https://fyp-code-backend.onrender.com/api/gps/admin/stage", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
