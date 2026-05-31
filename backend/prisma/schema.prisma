@@ -1,0 +1,289 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String               @id @default(auto()) @map("_id") @db.ObjectId
+  name            String
+  email           String               @unique
+  password        String?
+  phone           String?
+  role            String               @default("passenger")
+  authProvider    String               @default("local")
+  googleId        String?
+  isEmailVerified Boolean              @default(false)
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+
+  bookings        Booking[]
+  resetTokens     PasswordResetToken[]
+  busReviews      BusReview[]
+  packageReviews  PackageReview[]
+
+  @@map("users")
+}
+
+model PasswordResetToken {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("password_reset_tokens")
+}
+
+model Route {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  from         String
+  to           String
+  distance     Float
+  duration     String
+  basePrice    Float
+  description  String?
+  isPopular    Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  busSchedules BusSchedule[]
+
+  @@unique([from, to])
+  @@map("routes")
+}
+
+model Bus {
+  id         String        @id @default(auto()) @map("_id") @db.ObjectId
+  busName    String
+  operator   String
+  busType    String
+  totalSeats Int
+  amenities  String
+  rating     Float         @default(0)
+  reviews    Int           @default(0)
+  image      String?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  schedules  BusSchedule[]
+  busReviews BusReview[]
+
+  @@unique([busName, operator])
+  @@map("buses")
+}
+
+model BusSchedule {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  busId          String    @db.ObjectId
+  routeId        String    @db.ObjectId
+  departureTime  String
+  arrivalTime    String
+  price          Float
+  originalPrice  Float?
+  boardingPoint  String
+  droppingPoint  String
+  availableSeats Int
+  cancellation   String    @default("Free cancellation")
+  date           DateTime
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  bus            Bus       @relation(fields: [busId], references: [id], onDelete: Cascade)
+  route          Route     @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  seats          Seat[]
+  bookings       Booking[]
+
+  @@unique([busId, routeId, date, departureTime])
+  @@map("bus_schedules")
+}
+
+model Seat {
+  id            String      @id @default(auto()) @map("_id") @db.ObjectId
+  scheduleId    String      @db.ObjectId
+  seatNumber    Int
+  isBooked      Boolean     @default(false)
+  status        String      @default("available")
+  isLadiesSeat  Boolean     @default(false)
+  lockedBy      String?     @db.ObjectId
+  lockExpiresAt DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  schedule      BusSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+
+  @@unique([scheduleId, seatNumber])
+  @@map("seats")
+}
+
+model Package {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  title         String   @unique
+  description   String
+  location      String
+  duration      String
+  price         Float
+  originalPrice Float?
+  rating        Float    @default(0)
+  reviews       Int      @default(0)
+  image         String?
+  includes      String
+  highlights    String
+  itinerary     String?
+  hotelDetails  String?
+  hotels        String?
+  transportDetails String?
+  packageType   String   @default("PREDEFINED")
+  isPublished   Boolean  @default(false)
+  
+  // Customization Flags
+  allowHotelUpgrade     Boolean @default(false)
+  allowActivitySelection Boolean @default(false)
+  allowTransportChange   Boolean @default(false)
+  
+  // Pricing Breakdown
+  activitiesCost Float    @default(0)
+  transportCost  Float    @default(0)
+  hotelCost      Float    @default(0)
+  extraCharges   Float    @default(0)
+  advanceAmount  Float    @default(0)
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  packageReviews PackageReview[]
+
+  @@map("packages")
+}
+
+model Booking {
+  id               String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId           String      @db.ObjectId
+  scheduleId       String      @db.ObjectId
+  seatNumbers      String
+  passengerDetails String
+  totalPrice       Float
+  status           String      @default("pending")
+  paymentStatus    String      @default("pending")
+  contactName      String      @default("")
+  contactEmail     String      @default("")
+  contactPhone     String      @default("")
+  refundPercent    Float?      @default(0)
+  refundAmount     Float?      @default(0)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  user             User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  schedule         BusSchedule @relation(fields: [scheduleId], references: [id], onDelete: Cascade)
+  busReview        BusReview?
+
+  @@map("bookings")
+}
+
+model Contact {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  packageReview PackageReview?
+
+  @@map("contacts")
+}
+
+model PackageBooking {
+  id                 String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId             String   @db.ObjectId
+  bookingId          String   @unique
+  bookingType        String   // "fixed-package" | "custom-package"
+  name               String
+  email              String
+  phone              String?
+  destination        String
+  travelDate         DateTime
+  travelerCount      Int
+  transport          String
+  hotelTier          String
+  roomType           String
+  totalPrice         Float
+  advanceAmount      Float
+  status             String   @default("pending")
+  paymentStatus      String   @default("pending")
+  paymentMethod      String   @default("CASH")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  // Fields optional or nullable depending on package customization
+  packageId          String?  @db.ObjectId
+  packageTitle       String?
+
+  // Negotiation-related fields - strictly reserved/optional for 'custom-package'
+  budget             Float?
+  customNotes        String?
+  adminProposal      String?  // JSON string or serialized proposal object
+  negotiationHistory String?  // JSON string or serialized history list
+  userResponse       String?  // JSON string or serialized user response object
+
+  @@map("package_bookings")
+}
+
+model BusReview {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String      @db.ObjectId
+  busId      String      @db.ObjectId
+  bookingId  String      @db.ObjectId
+  rating     Int
+  reviewText String
+  status     String      @default("pending") // pending, approved, rejected
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bus        Bus         @relation(fields: [busId], references: [id], onDelete: Cascade)
+  booking    Booking     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId])
+  @@map("bus_reviews")
+}
+
+model PackageReview {
+  id         String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId     String      @db.ObjectId
+  packageId  String?     @db.ObjectId
+  bookingId  String      @db.ObjectId
+  rating     Int
+  reviewText String
+  status     String      @default("pending") // pending, approved, rejected
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  package    Package?    @relation(fields: [packageId], references: [id], onDelete: Cascade)
+  booking    Contact     @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@unique([bookingId])
+  @@map("package_reviews")
+}
+
+model Notification {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  title     String
+  message   String
+  link      String?
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("notifications")
+}
